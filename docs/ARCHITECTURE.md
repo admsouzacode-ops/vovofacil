@@ -1,8 +1,8 @@
 # Architecture
 
-Provisional brand: **VovôFácil**, application id `com.souzacode.vovofacil`.
-Both are expected to change before the Play listing. Do not ship store
-graphics or a release app bundle until that rename lands.
+Product name: **Alô de Casa**. Play Store title: **Alô de Casa - Cuidado e SOS**.
+Application id: `br.com.souzacode.alodecasa`. The GitHub repository stays
+`vovofacil`, and the Dart package name stays `vovofacil` (not shown to users).
 
 ## What this version is
 
@@ -20,11 +20,13 @@ project is the only platform scaffolded in this MVP.
 | --- | --- |
 | Display name and tagline | `lib/app_config.dart` (`appName`, `tagline`) |
 | Launcher label | `android/app/src/main/res/values/strings.xml` (`app_name`) |
+| Play Store title | `lib/app_config.dart` (`storeTitle`) and `store/listing-pt-BR.md` |
 | Play application id | the single `appApplicationId` assignment in `android/app/build.gradle.kts` |
 
-`namespace` and `applicationId` both read that one value. The Kotlin file
-`MainActivity.kt` can keep its current `package` line; Android Gradle Plugin
-does not require the Kotlin package to match the Play id.
+`namespace` and `applicationId` both read that one value. `MainActivity` lives
+in `android/app/src/main/kotlin/br/com/souzacode/alodecasa/` with
+`package br.com.souzacode.alodecasa`, because the manifest activity name is
+relative to the namespace.
 
 A widget test fails if the display name drifts between Dart and `strings.xml`,
 or if the application id string appears more than once in the Gradle file.
@@ -127,4 +129,5 @@ share. A later version can add an optional backend, hosted on Dokploy:
   before it collects or shares anything
 
 Not in this MVP: accounts, FCM, network sync, ads, analytics, speech-to-text,
-exact alarms, or a release app bundle under the provisional name.
+or exact alarms. The signed release bundle uses versionCode 1 / 1.0.0 and the
+original upload key (do not generate a second one).

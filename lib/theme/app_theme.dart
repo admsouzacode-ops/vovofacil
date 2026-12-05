@@ -34,35 +34,41 @@ enum TextSize {
 abstract final class AppTheme {
   static ThemeData forSize(TextSize size) {
     final base = size.base;
+    const family = 'AtkinsonHyperlegible';
     final text = TextTheme(
       headlineMedium: TextStyle(
+        fontFamily: family,
         fontSize: base + 10,
         height: 1.2,
-        fontWeight: FontWeight.w800,
+        fontWeight: FontWeight.w700,
         color: AppColors.ink,
       ),
       titleLarge: TextStyle(
+        fontFamily: family,
         fontSize: base + 4,
         height: 1.25,
-        fontWeight: FontWeight.w800,
+        fontWeight: FontWeight.w700,
         color: AppColors.ink,
       ),
       bodyLarge: TextStyle(
+        fontFamily: family,
         fontSize: base,
         height: 1.35,
-        fontWeight: FontWeight.w500,
+        fontWeight: FontWeight.w400,
         color: AppColors.ink,
       ),
       bodyMedium: TextStyle(
+        fontFamily: family,
         fontSize: base,
         height: 1.35,
-        fontWeight: FontWeight.w500,
+        fontWeight: FontWeight.w400,
         color: AppColors.muted,
       ),
       labelLarge: TextStyle(
+        fontFamily: family,
         fontSize: base,
         height: 1.2,
-        fontWeight: FontWeight.w800,
+        fontWeight: FontWeight.w700,
         color: AppColors.ink,
       ),
     );

@@ -1,4 +1,4 @@
-package com.souzacode.vovofacil
+package br.com.souzacode.alodecasa
 
 import io.flutter.embedding.android.FlutterActivity
 

@@ -1,13 +1,11 @@
-# VovôFácil
+# Alô de Casa
 
 Ultra-simple Android app for older adults: huge buttons, Brazilian Portuguese,
 no account. Emergency call, daily “I’m fine” check-in, medicine reminders,
 and up to five family phones. Everything stays on the device.
 
-The name **VovôFácil** and the id `com.souzacode.vovofacil` are provisional.
-Change them in the three places listed in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
-before any Play listing. Store graphics and the release app bundle are
-intentionally not in this change.
+Launcher name: **Alô de Casa**. Play Store title: **Alô de Casa - Cuidado e SOS**.
+Application id: `br.com.souzacode.alodecasa`. The GitHub repo stays `vovofacil`.
 
 ## Run
 
@@ -24,16 +22,26 @@ flutter analyze
 flutter test
 ```
 
-## Rename
+Release, when `android/key.properties` is present:
 
-1. `lib/app_config.dart` — `appName` and `tagline`.
-2. `android/app/src/main/res/values/strings.xml` — `app_name` (same text).
+```bash
+flutter build appbundle --release
+flutter build apk --release
+```
+
+## Where the brand lives
+
+1. `lib/app_config.dart` — `appName`, `tagline`, `storeTitle`.
+2. `android/app/src/main/res/values/strings.xml` — `app_name` (same as `appName`).
 3. `android/app/build.gradle.kts` — the single line `val appApplicationId = "..."`.
-4. This README, `docs/privacy-policy.html`, and `store/listing-pt-BR.md`.
+4. `MainActivity` package `br.com.souzacode.alodecasa` (must match the namespace).
+5. This README, `docs/privacy-policy.html`, and `store/listing-pt-BR.md`.
 
 ## Signing
 
 The upload key is not in git. `android/key.properties` and `*.jks` are ignored.
+Alias `upload`, RSA 2048. PKCS12 uses the same password for the store and the
+key. Keep this key: a new one cannot update the Play app.
 
 `android/key.properties`, store file path relative to `android/app/`:
 
@@ -44,34 +52,23 @@ keyAlias=upload
 storeFile=upload-keystore.jks
 ```
 
-When that file exists, `flutter build appbundle --release` signs with it.
-When it does not, release builds use the debug key so a developer can still
-run the app.
-
-Generate a new upload key only if you do not already have one (RSA 2048,
-alias `upload`, validity at least 10000 days). Losing this key means you
-cannot update the Play listing.
-
-Do not build the release bundle until the final name and application id are set.
+When that file exists, release builds sign with it. When it does not, release
+falls back to the debug key so a developer can still run the app.
 
 ## Privacy policy on GitHub Pages
 
-`docs/privacy-policy.html` is written to be hosted as a static page.
-In the GitHub repo: Settings → Pages → Deploy from a branch → branch `main`
-(or the default branch) → folder `/docs`.
-
-For this repository the public URL will be:
+`docs/privacy-policy.html` is the page to host. Settings → Pages → Deploy from
+a branch → `main` → folder `/docs`.
 
 `https://admsouzacode-ops.github.io/vovofacil/privacy-policy.html`
 
-Use that URL in the Play Console. This repo cannot turn Pages on by itself.
+Use that URL in the Play Console.
 
 ## What v1 deliberately skips
 
 No backend, ads, or analytics. No `CALL_PHONE`, `SEND_SMS`, contacts, or
-location. No microphone: speech-to-text would send audio to Google’s
-recognizer and would spoil a “no data shared” Data safety form. Text-to-speech
-uses the on-device Android engine. Medicine alarms are inexact.
+location. No microphone. Text-to-speech uses the on-device Android engine.
+Medicine alarms are inexact.
 
 A later version can add a Dokploy backend and FCM so family members hear
 about a missed check-in without the person having to tap share. That needs a

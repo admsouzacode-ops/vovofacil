@@ -2,7 +2,7 @@ import java.io.FileInputStream
 import java.util.Properties
 
 // Play Store application id. Change this line only.
-val appApplicationId = "com.souzacode.vovofacil"
+val appApplicationId = "br.com.souzacode.alodecasa"
 
 val keystoreProperties = Properties()
 val keystorePropertiesFile = rootProject.file("key.properties")

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Keep in sync with AppConfig.appName in lib/app_config.dart. -->
-    <string name="app_name">VovôFácil</string>
+    <string name="app_name">Alô de Casa</string>
 </resources>

@@ -44,7 +44,7 @@ void main() {
 
   test('applicationId is a single assignment', () {
     final gradle = File('android/app/build.gradle.kts').readAsStringSync();
-    const id = 'com.souzacode.vovofacil';
+    const id = 'br.com.souzacode.alodecasa';
     expect(gradle, contains('val appApplicationId = "$id"'));
     expect(id.allMatches(gradle).length, 1);
     expect(gradle, contains('applicationId = appApplicationId'));

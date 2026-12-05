@@ -11,9 +11,12 @@
 class AppConfig {
   const AppConfig._();
 
-  static const String appName = 'VovôFácil';
+  static const String appName = 'Alô de Casa';
 
-  static const String tagline = 'Ajuda simples para o dia a dia';
+  /// Play Store title. The launcher label is [appName] only.
+  static const String storeTitle = 'Alô de Casa - Cuidado e SOS';
+
+  static const String tagline = 'Cuidado e SOS';
 
   static const String supportEmail = 'contato@souzacode.com.br';
 

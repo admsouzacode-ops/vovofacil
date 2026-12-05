@@ -7,12 +7,20 @@ import 'package:vovofacil/theme/app_theme.dart';
 import 'package:vovofacil/widgets/app_scope.dart';
 
 class VovoApp extends StatefulWidget {
-  const VovoApp({super.key, required this.controller, this.textScaler});
+  const VovoApp({
+    super.key,
+    required this.controller,
+    this.textScaler,
+    this.home,
+  });
 
   final AppController controller;
 
   /// Test hook. Production leaves this null so the system font scale applies.
   final TextScaler? textScaler;
+
+  /// Test hook. Production leaves this null and picks setup or home.
+  final Widget? home;
 
   @override
   State<VovoApp> createState() => _VovoAppState();
@@ -67,9 +75,11 @@ class _VovoAppState extends State<VovoApp> with WidgetsBindingObserver {
             },
           );
         },
-        home: widget.controller.state.setupComplete
-            ? const HomeScreen()
-            : const SetupScreen(),
+        home:
+            widget.home ??
+            (widget.controller.state.setupComplete
+                ? const HomeScreen()
+                : const SetupScreen()),
       ),
     );
   }
