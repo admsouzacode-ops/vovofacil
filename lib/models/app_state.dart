@@ -6,18 +6,43 @@ class FamilyContact {
     required this.name,
     required this.phone,
     required this.isPrimary,
+    this.whatsAppPhone,
+    this.whatsAppSameAsPhone = true,
   });
 
   final String id;
   final String name;
   final String phone;
+
+  /// Used only when [whatsAppSameAsPhone] is false.
+  final String? whatsAppPhone;
+  final bool whatsAppSameAsPhone;
   final bool isPrimary;
 
-  FamilyContact copyWith({String? name, String? phone, bool? isPrimary}) {
+  /// Number opened in WhatsApp. Falls back to the phone when it is the same.
+  String get whatsAppNumber {
+    if (whatsAppSameAsPhone) return phone;
+    final other = whatsAppPhone;
+    if (other == null || other.trim().isEmpty) return phone;
+    return other;
+  }
+
+  FamilyContact copyWith({
+    String? name,
+    String? phone,
+    String? whatsAppPhone,
+    bool? whatsAppSameAsPhone,
+    bool? isPrimary,
+    bool clearWhatsAppPhone = false,
+  }) {
     return FamilyContact(
       id: id,
       name: name ?? this.name,
       phone: phone ?? this.phone,
+      whatsAppPhone: clearWhatsAppPhone
+          ? null
+          : (whatsAppPhone ?? this.whatsAppPhone),
+      whatsAppSameAsPhone: whatsAppSameAsPhone ?? this.whatsAppSameAsPhone,
       isPrimary: isPrimary ?? this.isPrimary,
     );
   }
@@ -26,6 +51,8 @@ class FamilyContact {
     'id': id,
     'name': name,
     'phone': phone,
+    'whatsAppPhone': whatsAppPhone,
+    'whatsAppSameAsPhone': whatsAppSameAsPhone,
     'isPrimary': isPrimary,
   };
 
@@ -34,6 +61,8 @@ class FamilyContact {
       id: json['id'] as String? ?? '',
       name: json['name'] as String? ?? '',
       phone: json['phone'] as String? ?? '',
+      whatsAppPhone: json['whatsAppPhone'] as String?,
+      whatsAppSameAsPhone: json['whatsAppSameAsPhone'] as bool? ?? true,
       isPrimary: json['isPrimary'] as bool? ?? false,
     );
   }
@@ -80,6 +109,7 @@ class AppStateData {
     this.takenDoses = const {},
     this.voiceEnabled = true,
     this.textSize = TextSize.grande,
+    this.sosContactId,
   });
 
   factory AppStateData.initial() => const AppStateData();
@@ -97,6 +127,10 @@ class AppStateData {
   final bool voiceEnabled;
   final TextSize textSize;
 
+  /// Contact who receives the SOS call and the daily check-in.
+  /// Empty means the primary contact.
+  final String? sosContactId;
+
   AppStateData copyWith({
     String? userName,
     bool? setupComplete,
@@ -106,6 +140,8 @@ class AppStateData {
     Set<String>? takenDoses,
     bool? voiceEnabled,
     TextSize? textSize,
+    String? sosContactId,
+    bool clearSosContact = false,
   }) {
     return AppStateData(
       userName: userName ?? this.userName,
@@ -116,6 +152,9 @@ class AppStateData {
       takenDoses: takenDoses ?? this.takenDoses,
       voiceEnabled: voiceEnabled ?? this.voiceEnabled,
       textSize: textSize ?? this.textSize,
+      sosContactId: clearSosContact
+          ? null
+          : (sosContactId ?? this.sosContactId),
     );
   }
 
@@ -129,6 +168,7 @@ class AppStateData {
     'takenDoses': takenDoses.toList(),
     'voiceEnabled': voiceEnabled,
     'textSize': textSize.name,
+    'sosContactId': sosContactId,
   };
 
   factory AppStateData.fromJson(Map<String, dynamic> json) {
@@ -154,6 +194,7 @@ class AppStateData {
       takenDoses: stringSet(json['takenDoses']),
       voiceEnabled: json['voiceEnabled'] as bool? ?? true,
       textSize: TextSize.parse(json['textSize'] as String?),
+      sosContactId: json['sosContactId'] as String?,
     );
   }
 }

@@ -9,6 +9,7 @@ import 'package:vovofacil/data/prefs_repository.dart';
 import 'package:vovofacil/logic/doses.dart';
 import 'package:vovofacil/logic/emergency_plan.dart';
 import 'package:vovofacil/logic/phones.dart';
+import 'package:vovofacil/logic/sos_countdown.dart';
 import 'package:vovofacil/models/app_state.dart';
 import 'package:vovofacil/services/external_actions.dart';
 import 'package:vovofacil/services/medicine_scheduler.dart';
@@ -29,6 +30,37 @@ void main() {
     expect(PhoneNumbers.isValid('123'), isFalse);
     expect(PhoneNumbers.forWhatsApp('11987654321'), '5511987654321');
     expect(PhoneNumbers.forWhatsApp('5511987654321'), '5511987654321');
+    expect(PhoneNumbers.toE164('11987654321'), '+5511987654321');
+    expect(PhoneNumbers.toE164('+5511987654321'), '+5511987654321');
+    expect(PhoneNumbers.toE164('1134567890'), '+551134567890');
+    expect(PhoneNumbers.toE164('123'), '');
+  });
+
+  test('SOS countdown waits five seconds and stops when cancelled', () {
+    expect(SosCountdown.remaining(Duration.zero), 5);
+    expect(SosCountdown.remaining(const Duration(seconds: 1)), 4);
+    expect(SosCountdown.remaining(const Duration(seconds: 5)), 0);
+    expect(
+      SosCountdown.shouldPlaceCall(
+        elapsed: const Duration(seconds: 4),
+        cancelled: false,
+      ),
+      isFalse,
+    );
+    expect(
+      SosCountdown.shouldPlaceCall(
+        elapsed: const Duration(seconds: 5),
+        cancelled: false,
+      ),
+      isTrue,
+    );
+    expect(
+      SosCountdown.shouldPlaceCall(
+        elapsed: const Duration(seconds: 5),
+        cancelled: true,
+      ),
+      isFalse,
+    );
   });
 
   test('emergency uses the primary contact, or SAMU when there is none', () {

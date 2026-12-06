@@ -29,10 +29,21 @@ FamilyContact? primaryContactOf(AppStateData state) {
   return state.contacts.first;
 }
 
+/// Person who receives the SOS call and the daily "estou bem" message.
+FamilyContact? sosContactOf(AppStateData state) {
+  final id = state.sosContactId;
+  if (id != null) {
+    for (final contact in state.contacts) {
+      if (contact.id == id) return contact;
+    }
+  }
+  return primaryContactOf(state);
+}
+
 EmergencyPlan emergencyPlanFor(AppStateData state) {
   final message = AppConfig.emergencyMessage(state.userName);
-  final primary = primaryContactOf(state);
-  if (primary == null || primary.phone.length < 3) {
+  final contact = sosContactOf(state);
+  if (contact == null || contact.phone.length < 3) {
     return EmergencyPlan(
       number: AppConfig.samuNumber,
       who: AppConfig.samuLabel,
@@ -42,10 +53,10 @@ EmergencyPlan emergencyPlanFor(AppStateData state) {
     );
   }
   return EmergencyPlan(
-    number: primary.phone,
-    who: primary.name,
+    number: contact.phone,
+    who: contact.name,
     usesSamu: false,
     message: message,
-    whatsAppPhone: primary.phone,
+    whatsAppPhone: contact.whatsAppNumber,
   );
 }

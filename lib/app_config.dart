@@ -27,6 +27,8 @@ class AppConfig {
 
   static const String checkInMessage = 'Estou bem hoje! ❤️';
 
+  static const String whatsAppHello = 'Oi, sou eu!';
+
   static const int maxFamilyContacts = 5;
 
   static const int maxMedicineTimes = 6;

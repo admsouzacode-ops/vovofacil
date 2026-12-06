@@ -14,8 +14,8 @@ flutter pub get
 flutter run
 ```
 
-`minSdk` 24, `targetSdk` 36, `compileSdk` 37. Version `1.0.0+1`
-(versionName 1.0.0, versionCode 1) lives in `pubspec.yaml`.
+`minSdk` 24, `targetSdk` 36, `compileSdk` 37. Version `1.0.1+2`
+(versionName 1.0.1, versionCode 2) lives in `pubspec.yaml`.
 
 ```bash
 flutter analyze

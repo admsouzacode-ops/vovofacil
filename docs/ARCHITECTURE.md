@@ -40,10 +40,12 @@ First launch asks for the person's name and one primary family phone, typed
 on a large keypad (no contact permission). After that the home screen has
 four primary actions:
 
-1. **EMERGÊNCIA** — full-screen “Tem certeza?” then `tel:` via `url_launcher`
-   (`ACTION_DIAL`, not `ACTION_CALL`). Target is the primary contact, or 192
-   (SAMU) when there is no usable phone. After the dialer opens, the app
-   offers a pre-filled WhatsApp link (`wa.me`) and the system share sheet.
+1. **EMERGÊNCIA** — a 5 second countdown (“Ligando para &lt;nome&gt; em 5…”)
+   with a huge cancel button, read aloud. When it finishes, the app places
+   `ACTION_CALL` if `CALL_PHONE` was granted and the device has telephony.
+   Otherwise it opens the dialer with `tel:`. The target is the SOS contact
+   chosen in Ajustes (the primary contact by default), or 192 when nobody is
+   saved. After the attempt the screen keeps Ligar de novo, SAMU, and WhatsApp.
 2. **ESTOU BEM** — stores today's local date and opens WhatsApp or the share
    sheet with `Estou bem hoje! ❤️`. The button then reads **FEITO HOJE**.
    A second tap asks before sending again.
@@ -87,11 +89,15 @@ Flutter tool can attach. It is not in `src/main`. None of the stripped
 permissions above survived the merge. The release app bundle is not built
 yet, on purpose.
 
-## Permissions we refuse
+## Permissions
+
+`CALL_PHONE` is requested during setup and used only to place the SOS call
+after the countdown. Telephony is optional (`android.hardware.telephony`
+required=false). Tablets without a phone fall back to the dialer.
 
 The manifest removes, if a plugin merges them:
 
-`CALL_PHONE`, `SEND_SMS`, `READ_SMS`, `READ_CONTACTS`, `WRITE_CONTACTS`,
+`SEND_SMS`, `READ_SMS`, `READ_CONTACTS`, `WRITE_CONTACTS`,
 fine/coarse/background location, `RECORD_AUDIO`, exact-alarm permissions,
 and `USE_FULL_SCREEN_INTENT`.
 
