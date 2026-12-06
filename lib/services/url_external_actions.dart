@@ -1,9 +1,24 @@
 import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:vovofacil/logic/phones.dart';
+import 'package:vovofacil/services/direct_caller.dart';
 import 'package:vovofacil/services/external_actions.dart';
 
 class UrlExternalActions implements ExternalActions {
+  UrlExternalActions({DirectCaller? caller})
+    : _caller = caller ?? DirectCaller();
+
+  final DirectCaller _caller;
+
+  @override
+  Future<bool> placeDirectCall(String number) => _caller.call(number);
+
+  @override
+  Future<bool> canPlaceDirectCall() => _caller.canCall();
+
+  @override
+  Future<bool> requestCallPermission() => _caller.requestPermission();
+
   @override
   Future<bool> dial(String number) async {
     final digits = PhoneNumbers.digits(number);

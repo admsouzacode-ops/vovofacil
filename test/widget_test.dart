@@ -36,31 +36,45 @@ void main() {
     }
   });
 
-  testWidgets(
-    'emergency asks before opening the dialer, then offers WhatsApp',
-    (tester) async {
-      final harness = Harness();
-      await harness.pump(tester);
+  testWidgets('SOS countdown can be cancelled before the call', (tester) async {
+    final harness = Harness();
+    await harness.pump(tester);
 
-      await tester.tap(find.byKey(const Key('home-emergency')));
-      await tester.pumpAndSettle();
-      expect(find.text('Tem certeza?'), findsOneWidget);
-      expect(harness.actions.dials, isEmpty);
+    await tester.tap(find.byKey(const Key('home-emergency')));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
+    expect(find.textContaining('Ligando para Maria'), findsWidgets);
+    expect(harness.actions.directCalls, isEmpty);
+    expect(harness.actions.dials, isEmpty);
 
-      await tester.tap(find.byKey(const Key('emergency-confirm')));
-      await tester.pumpAndSettle();
-      expect(harness.actions.dials, ['11987654321']);
-      expect(find.text('O telefone foi aberto.'), findsOneWidget);
+    await tester.tap(find.byKey(const Key('sos-cancel')));
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 6));
+    expect(harness.actions.directCalls, isEmpty);
+    expect(harness.actions.dials, isEmpty);
+    expect(find.text('LIGAR DE NOVO'), findsOneWidget);
+  });
 
-      await tester.tap(find.byKey(const Key('emergency-whatsapp')));
-      await tester.pumpAndSettle();
-      expect(harness.actions.whatsApps.single.$1, '11987654321');
-      expect(
-        harness.actions.whatsApps.single.$2,
-        'EMERGÊNCIA! Ana precisa de ajuda agora. Por favor ligue.',
-      );
-    },
-  );
+  testWidgets('SOS places a direct call after five seconds', (tester) async {
+    final harness = Harness();
+    await harness.pump(tester);
+
+    await tester.tap(find.byKey(const Key('home-emergency')));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
+    await tester.pump(const Duration(seconds: 5));
+    expect(harness.actions.directCalls, ['11987654321']);
+    expect(harness.actions.dials, isEmpty);
+    expect(find.text('LIGAR DE NOVO'), findsOneWidget);
+
+    await tester.tap(find.byKey(const Key('emergency-whatsapp')));
+    await tester.pump();
+    expect(harness.actions.whatsApps.single.$1, '11987654321');
+    expect(
+      harness.actions.whatsApps.single.$2,
+      'EMERGÊNCIA! Ana precisa de ajuda agora. Por favor ligue.',
+    );
+  });
 
   testWidgets('without a family phone, emergency dials SAMU', (tester) async {
     final harness = Harness();
@@ -73,12 +87,12 @@ void main() {
       ),
     );
     await tester.tap(find.byKey(const Key('home-emergency')));
-    await tester.pumpAndSettle();
-    await tester.tap(find.byKey(const Key('emergency-confirm')));
-    await tester.pumpAndSettle();
-    expect(harness.actions.dials, [AppConfig.samuNumber]);
-    expect(find.text('AVISAR NO WHATSAPP'), findsNothing);
-    expect(find.text('ENVIAR MENSAGEM'), findsOneWidget);
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
+    await tester.pump(const Duration(seconds: 5));
+    expect(harness.actions.directCalls, [AppConfig.samuNumber]);
+    expect(find.text('WHATSAPP'), findsNothing);
+    expect(find.text('LIGAR 192 (SAMU)'), findsOneWidget);
   });
 
   testWidgets('estou bem records today and opens the family message', (
@@ -124,6 +138,8 @@ void main() {
       }
       await tester.ensureVisible(find.text('COMEÇAR'));
       await tester.tap(find.text('COMEÇAR'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('AGORA NÃO'));
       await tester.pumpAndSettle();
     } finally {
       semantics.dispose();

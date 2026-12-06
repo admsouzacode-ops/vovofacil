@@ -19,6 +19,8 @@ class ContactFormScreen extends StatefulWidget {
 class _ContactFormScreenState extends State<ContactFormScreen> {
   late final TextEditingController _name;
   late String _phone;
+  late String _whatsApp;
+  late bool _sameNumber;
   String? _error;
   bool _busy = false;
 
@@ -27,6 +29,8 @@ class _ContactFormScreenState extends State<ContactFormScreen> {
     super.initState();
     _name = TextEditingController(text: widget.existing?.name ?? '');
     _phone = widget.existing?.phone ?? '';
+    _sameNumber = widget.existing?.whatsAppSameAsPhone ?? true;
+    _whatsApp = widget.existing?.whatsAppPhone ?? '';
   }
 
   @override
@@ -43,6 +47,8 @@ class _ContactFormScreenState extends State<ContactFormScreen> {
       id: widget.existing?.id,
       name: _name.text,
       phone: _phone,
+      whatsAppSameAsPhone: _sameNumber,
+      whatsAppPhone: _whatsApp,
     );
     if (!mounted) return;
     if (error != null) {
@@ -62,8 +68,8 @@ class _ContactFormScreenState extends State<ContactFormScreen> {
     return ScreenScaffold(
       title: editing ? 'Editar pessoa' : 'Nova pessoa',
       summary: editing
-          ? 'Editar pessoa. Nome e telefone.'
-          : 'Nova pessoa. Diga o nome e o telefone com DDD.',
+          ? 'Editar pessoa. Nome, telefone e WhatsApp.'
+          : 'Nova pessoa. Diga o nome, o telefone e o WhatsApp.',
       children: [
         BigTextField(label: 'Nome', controller: _name),
         const SizedBox(height: 16),
@@ -73,6 +79,35 @@ class _ContactFormScreenState extends State<ContactFormScreen> {
           digits: _phone,
           onChanged: (value) => setState(() => _phone = value),
         ),
+        const SizedBox(height: 16),
+        Text('WhatsApp', style: Theme.of(context).textTheme.titleLarge),
+        const SizedBox(height: 8),
+        BigButton(
+          label: 'MESMO NÚMERO',
+          semanticsLabel: _sameNumber
+              ? 'WhatsApp no mesmo número, selecionado'
+              : 'Usar o mesmo número no WhatsApp',
+          filled: _sameNumber,
+          background: AppColors.checkIn,
+          onPressed: () => setState(() => _sameNumber = true),
+        ),
+        const SizedBox(height: 8),
+        BigButton(
+          label: 'OUTRO NÚMERO',
+          semanticsLabel: _sameNumber
+              ? 'Usar outro número no WhatsApp'
+              : 'WhatsApp em outro número, selecionado',
+          filled: !_sameNumber,
+          background: AppColors.checkIn,
+          onPressed: () => setState(() => _sameNumber = false),
+        ),
+        if (!_sameNumber) ...[
+          const SizedBox(height: 8),
+          PhoneKeypad(
+            digits: _whatsApp,
+            onChanged: (value) => setState(() => _whatsApp = value),
+          ),
+        ],
         if (_error != null) ...[
           const SizedBox(height: 12),
           Text(

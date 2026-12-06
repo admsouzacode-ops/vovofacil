@@ -17,10 +17,11 @@ void main() {
         .readAsStringSync();
     expect(manifest, contains('android:label="@string/app_name"'));
     expect(manifest.contains(AppConfig.appName), isFalse);
-    expect(manifest, isNot(contains('CALL_PHONE" tools:node="merge"')));
+    expect(manifest, contains('android.permission.CALL_PHONE'));
+    expect(manifest, isNot(contains('CALL_PHONE" tools:node="remove"')));
     expect(
       manifest,
-      contains('android.permission.CALL_PHONE" tools:node="remove"'),
+      contains('android.hardware.telephony" android:required="false"'),
     );
     expect(
       manifest,
@@ -39,7 +40,7 @@ void main() {
       contains('android.permission.SCHEDULE_EXACT_ALARM" tools:node="remove"'),
     );
     expect(manifest, contains('android.permission.POST_NOTIFICATIONS'));
-    expect(manifest, isNot(contains('android.permission.CALL_PHONE"/>')));
+    expect(manifest, contains('android.permission.CALL_PHONE"/>'));
   });
 
   test('applicationId is a single assignment', () {
@@ -55,6 +56,6 @@ void main() {
     expect(gradle, contains('versionCode = flutter.versionCode'));
 
     final pubspec = File('pubspec.yaml').readAsStringSync();
-    expect(pubspec, contains('version: 1.0.0+1'));
+    expect(pubspec, contains('version: 1.0.1+2'));
   });
 }

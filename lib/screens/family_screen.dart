@@ -110,11 +110,11 @@ class _ContactCard extends StatelessWidget {
             background: AppColors.checkIn,
             onPressed: () async {
               final opened = await app.actions.openWhatsApp(
-                contact.phone,
-                'Olá, ${contact.name}!',
+                contact.whatsAppNumber,
+                AppConfig.whatsAppHello,
               );
               if (!opened) {
-                await app.actions.share('Olá, ${contact.name}!');
+                await app.actions.share(AppConfig.whatsAppHello);
               }
             },
           ),

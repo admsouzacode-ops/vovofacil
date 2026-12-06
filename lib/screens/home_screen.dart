@@ -34,10 +34,10 @@ class HomeScreen extends StatelessWidget {
     HapticFeedback.heavyImpact();
     app.speakIfEnabled('Registrado. Você está bem hoje.');
     final message = AppConfig.checkInMessage;
-    final contact = app.primary;
+    final contact = app.sosContact;
     var opened = false;
     if (contact != null) {
-      opened = await app.actions.openWhatsApp(contact.phone, message);
+      opened = await app.actions.openWhatsApp(contact.whatsAppNumber, message);
     }
     if (!opened) {
       await app.actions.share(message);
